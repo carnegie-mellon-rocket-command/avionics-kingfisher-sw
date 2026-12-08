@@ -1,6 +1,6 @@
 /* servo.c -- see servo.h */
 #include "servo.h"
-#include "ats_config.h"
+#include "kingfisher_config.h"
 
 static TIM_HandleTypeDef *tim;
 static uint32_t           chan;

@@ -1,6 +1,6 @@
 #include "piezo.h"
 #include "main.h"
-#include "ats_config.h"
+#include "kingfisher_config.h"
 
 #if ENABLE_PIEZO
 

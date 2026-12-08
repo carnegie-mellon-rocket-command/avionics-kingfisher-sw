@@ -1,6 +1,6 @@
 /* W25Q128 littlefs logger; final sector holds the independent flight latch. */
 #include "flashlog.h"
-#include "ats_config.h"
+#include "kingfisher_config.h"
 #include "lfs.h"
 #include <stdio.h>
 #include <string.h>

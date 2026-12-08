@@ -1,4 +1,6 @@
-#include <stdlib.h>
+/* barracuda_ass.c -- Barracuda Active Stability System (ASS) control library. See barracuda_ass.h.
+ * Started on the "motmot" branch by ArnavGitHubs, Eshan and Katherine Liu. */
+#include "barracuda_ass.h"
 
 // State Estimation/Attitude function (take the sensors and convert into pitch, yaw, roll (i think thats what we need but not sure))
 
@@ -17,10 +19,21 @@ void torque_to_motor_position(float t_roll, float t_pitch, float t_yaw, float mo
     motor_positions[3] = (-t_yaw + t_roll) * max_angle; //Left Fin 4
     //now motor_positions contains angles for each of the motors
 
-    //Clamps the angles within the max angle   
+    //Clamps the angles within the max angle
     for (int i = 0; i < 4; i++) {
         float mangle = motor_positions[i];
-        motor_positions[i] = (mangle < -max_angle) ? -max_angle : (mangle > max_angle) ? max_angle: mangle; 
-};
+        motor_positions[i] = (mangle < -max_angle) ? -max_angle : (mangle > max_angle) ? max_angle: mangle;
+    }
+}
 
 //Data Logging and Actuation (write the data we need and actually write the servo)
+
+void barracuda_ass_init(void)
+{
+    /* TODO: state estimation, PID control, and actuation are not written yet. */
+}
+
+void barracuda_ass_run_once(void)
+{
+    /* TODO: read sensors, estimate attitude, run the PID, allocate canards, command servos, log. */
+}

@@ -1,4 +1,7 @@
-/* ats_config.h -- every tunable constant for ATS in one place.
+/* ats_config.h -- every tunable constant for the USLI ATS control library in one place.
+ *
+ * Board-level switches (DEBUG, ENABLE_PIEZO, ERASE_ON_BOOT, ...), board I/O and servo pulse limits
+ * live in the base firmware's Core/Inc/kingfisher_config.h.
  *
  * Units are IPS (inches/pounds/seconds -> feet, lbs, s) unless noted.
  * GRAVITY lives in imu.h; METERS_TO_FEET and SEA_LEVEL_PRESSURE_HPA live in ms5611.h.
@@ -6,29 +9,16 @@
 #ifndef ATS_CONFIG_H
 #define ATS_CONFIG_H
 
-#include "main.h"
-#include "imu.h"
-#include "ms5611.h"
+#include "kingfisher_config.h"
 
-/* ***************** META (build switches) ***************** */
-#ifdef DEBUG
-#undef DEBUG
-#endif
-/* 1 = enable SWO diagnostics such as periodic IMU measurements. */
-#define DEBUG               0
-/* 1 = print saved CSV files over SWO at startup, then stop before arming. */
-#define DUMP_MODE           0
+/* ***************** META (ATS build switches) ***************** */
 /* 1 = sweep servo between ATS_IN and ATS_OUT; flight logic is disabled. */
 #define TEST_SERVO          0
-/* 1 = play piezo startup, status, event and fault sounds; 0 = silent. */
-#define ENABLE_PIEZO        1
 /* 1 = no servo is mounted: skip all servo calls (bench testing without the flap assembly) */
 #define SKIP_ATS            0
 #if TEST_SERVO && SKIP_ATS
 #error "TEST_SERVO requires SKIP_ATS=0"
 #endif
-/* 1 = format littlefs at boot. Destroys files. Use once, then restore 0 and reflash. */
-#define ERASE_ON_BOOT       0
 /* 1 = log from power-on instead of from launch detection (handy for bench tests; fills flash ~2 KB/s) */
 #define LOG_BEFORE_LAUNCH   0
 
@@ -67,9 +57,6 @@
 #define ATS_KD   0.0f    /* adjusts response based on how fast the error changes */
 
 /* ***************** SERVO ***************** */
-/* Same mapping as the Arduino Servo library: 0..180 "degrees" -> 544..2400 us pulse. */
-#define SERVO_MIN_PULSE_US  544
-#define SERVO_MAX_PULSE_US  2400
 #define ATS_MIN   13.0f     /* servo angle when percent = 1.0 (flaps OUT) */
 #define ATS_MAX   180.0f    /* servo angle when percent = 0.0 (flaps IN) */
 #define ATS_IN    0.0f      /* flaps fully retracted */
@@ -82,10 +69,5 @@
 #define KF_Q_POS       0.1f   /* model covariance (TODO: change) */
 #define KF_Q_VEL       0.1f
 #define KF_Q_ACC       0.8f
-
-/* ***************** BOARD I/O ***************** */
-/* Status LED = D1 on the SPARE net (PA1). (LED2 on MCU_STATUS isn't wired to the MCU on this PCB revision.) */
-#define STATUS_LED_PORT   SPARE_GPIO_Port
-#define STATUS_LED_PIN    SPARE_Pin
 
 #endif
